@@ -12,7 +12,8 @@
 #      env, so they survive a recreate that drops env vars.
 #   3. Writes S3_REGION into the config on every start when it is set, so the
 #      region can be changed from the template without editing the file.
-#   4. Fixes /data and /config ownership for the PUID:PGID the services run as.
+#   4. Fixes /data and /config ownership for the PUID:PGID the services run as,
+#      walking /data only when its top folders belong to someone else.
 
 log_info()  { printf '\033[0;32m[init] INFO:  %s\033[0m\n'  "$*"; }
 log_warn()  { printf '\033[0;33m[init] WARN:  %s\033[0m\n'  "$*"; }
@@ -81,6 +82,17 @@ if [ -n "$S3_REGION" ]; then
 fi
 
 mkdir -p /data/meta /data/blocks
-chown -R "${PUID}:${PGID}" /data /config 2>/dev/null || log_warn "chown failed, check PUID/PGID"
+chown -R "${PUID}:${PGID}" /config 2>/dev/null || log_warn "chown of /config failed, check PUID/PGID"
+
+# Garage writes everything under /data as PUID:PGID, so the tree only needs
+# handing over on the first start or after PUID or PGID changed. Walking a
+# store of several terabytes file by file would hold up every start.
+owned() { [ "$(stat -c '%u:%g' "$1")" = "${PUID}:${PGID}" ]; }
+if owned /data && owned /data/meta && owned /data/blocks; then
+    log_info "/data already belongs to ${PUID}:${PGID}, skipping the recursive chown"
+else
+    log_info "Handing /data to ${PUID}:${PGID}, this can take a while on a large store"
+    chown -R "${PUID}:${PGID}" /data 2>/dev/null || log_warn "chown of /data failed, check PUID/PGID"
+fi
 
 log_info "Init complete"
