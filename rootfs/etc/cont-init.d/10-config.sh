@@ -13,7 +13,8 @@
 #   3. Writes S3_REGION into the config on every start when it is set, so the
 #      region can be changed from the template without editing the file.
 #   4. Fixes /data and /config ownership for the PUID:PGID the services run as,
-#      walking /data only when its top folders belong to someone else.
+#      walking /data only when its top folders belong to someone else, and
+#      never with SKIP_DATA_CHOWN=true.
 
 log_info()  { printf '\033[0;32m[init] INFO:  %s\033[0m\n'  "$*"; }
 log_warn()  { printf '\033[0;33m[init] WARN:  %s\033[0m\n'  "$*"; }
@@ -23,6 +24,7 @@ PUID="${PUID:-99}"
 PGID="${PGID:-100}"
 DB_ENGINE="${DB_ENGINE:-sqlite}"
 S3_REGION="${S3_REGION:-}"
+SKIP_DATA_CHOWN="${SKIP_DATA_CHOWN:-false}"
 
 mkdir -p /data /config
 
@@ -88,7 +90,10 @@ chown -R "${PUID}:${PGID}" /config 2>/dev/null || log_warn "chown of /config fai
 # handing over on the first start or after PUID or PGID changed. Walking a
 # store of several terabytes file by file would hold up every start.
 owned() { [ "$(stat -c '%u:%g' "$1")" = "${PUID}:${PGID}" ]; }
-if owned /data && owned /data/meta && owned /data/blocks; then
+if [ "$SKIP_DATA_CHOWN" = "true" ]; then
+    log_info "SKIP_DATA_CHOWN is set, handing over only /data, /data/meta and /data/blocks themselves"
+    chown "${PUID}:${PGID}" /data /data/meta /data/blocks 2>/dev/null || log_warn "chown of /data failed, check PUID/PGID"
+elif owned /data && owned /data/meta && owned /data/blocks; then
     log_info "/data already belongs to ${PUID}:${PGID}, skipping the recursive chown"
 else
     log_info "Handing /data to ${PUID}:${PGID}, this can take a while on a large store"
