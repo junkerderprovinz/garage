@@ -7,7 +7,6 @@
   <a href="https://github.com/junkerderprovinz/garage/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/junkerderprovinz/garage/build.yml?branch=main&label=Build&style=for-the-badge&logo=githubactions&logoColor=white" alt="Build" height="36"></a>&nbsp;
   <a href="https://git.deuxfleurs.fr/Deuxfleurs/garage"><img src="https://img.shields.io/badge/Upstream-Garage-e8873a?style=for-the-badge&logo=rust&logoColor=white" alt="Upstream Garage" height="36"></a>&nbsp;
   <a href="https://github.com/khairul169/garage-webui"><img src="https://img.shields.io/badge/WebUI-garage--webui-1d99f3?style=for-the-badge&logo=go&logoColor=white" alt="garage-webui" height="36"></a>&nbsp;
-  <a href="https://ca.unraid.net/apps/garage-17mn9vl03a3cot"><img src="https://img.shields.io/badge/Unraid-Template-f15a2c?style=for-the-badge&logo=unraid&logoColor=white" alt="Unraid" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-yellow?style=for-the-badge&logo=gnu&logoColor=white" alt="License" height="36"></a>
 </p>
 
