@@ -80,19 +80,17 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 
 The buckets, keys and files in these pictures are made up.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/garage/main/.github/assets/screenshots/garage-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/garage/main/.github/assets/screenshots/garage-1-light.png" alt="The Garage admin panel listing four buckets, backups, documents, media and photos, each with its size and object count" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/garage/main/.github/assets/screenshots/garage-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/garage/main/.github/assets/screenshots/garage-1-light.png" alt="The Garage admin panel listing four buckets, backups, documents, media and photos, each with its size and object count" width="100%"></picture><br>
+  The admin panel lists every bucket with its size and how many objects it holds.
+</p>
 
-### S3 storage in your own garage
+<br><br>
 
-Garage and its admin panel share one container and set themselves up on the first start. The panel lists every bucket with its size and how many objects it holds.
-
-<br>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/garage/main/.github/assets/screenshots/garage-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/garage/main/.github/assets/screenshots/garage-2-light.png" alt="The object browser of the Garage admin panel inside the backups bucket, showing eight backup files with their sizes" width="100%"></picture></p>
-
-### Look inside every bucket
-
-Browse, upload and download files right in the browser. You do not need an S3 client for a quick look at last night's backup.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/garage/main/.github/assets/screenshots/garage-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/garage/main/.github/assets/screenshots/garage-2-light.png" alt="The object browser of the Garage admin panel inside the backups bucket, showing eight backup files with their sizes" width="100%"></picture><br>
+  Browse, upload and download files right in the browser.
+</p>
 
 <br>
 
