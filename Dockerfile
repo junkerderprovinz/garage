@@ -30,7 +30,7 @@ ARG TARGETARCH
 ARG GARAGE_VERSION
 
 LABEL org.opencontainers.image.title="Garage" \
-      org.opencontainers.image.description="Garage S3 object store + web admin UI, plug-and-play for Unraid" \
+      org.opencontainers.image.description="Garage's S3-compatible object store and its web admin panel, bundled into one container" \
       org.opencontainers.image.source="https://github.com/junkerderprovinz/garage" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.version="${GARAGE_VERSION}" \

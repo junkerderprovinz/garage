@@ -12,7 +12,7 @@
 
 <p align="center">
 <b>Garage</b>, a lightweight, S3-compatible distributed object store, plus its
-web admin panel, bundled into <b>one container</b> for Unraid. Both are the
+web admin panel, bundled into <b>one container</b>. Both are the
 official upstream binaries, unmodified, wired together with s6-overlay. No
 manual CLI setup: single-node layout, S3 key and bucket are all created
 automatically on first boot.

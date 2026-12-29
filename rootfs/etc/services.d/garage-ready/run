@@ -33,7 +33,7 @@ while [ "$j" -lt 60 ]; do
 done
 
 # House init-log banner as the final block, directly above the status lines.
-/usr/local/bin/print-banner.sh "Garage" "S3-compatible object storage + web admin UI, plug-and-play for Unraid"
+/usr/local/bin/print-banner.sh "Garage" "S3-compatible object storage + web admin UI"
 
 # Plain ANSI SGR codes rather than tput, which needs a terminfo database a
 # minimal container may not have. docker logs passes the bytes through, so an

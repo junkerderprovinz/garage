@@ -36,5 +36,5 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ vars.DOCKERHUB_USERNAME }}/garage
-          short-description: "Garage's S3-compatible object store and its web admin panel, bundled into one container for Unraid"
+          short-description: "Garage's S3-compatible object store and its web admin panel, bundled into one container"
           enable-url-completion: true
